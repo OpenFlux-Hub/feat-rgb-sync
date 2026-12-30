@@ -1,0 +1,35 @@
+{
+  "name": "@openflux/feat-rgb-sync",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "OpenFlux SDK v1 cross-brand feature extension for 2D multi-layer RGB and audio sync via cap:rgb.live-frame@1.",
+  "license": "MIT",
+  "author": "Estrella Kuta <estrellakuta@users.noreply.github.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OpenFlux-Hub/feat-rgb-sync.git"
+  },
+  "main": "./src/index.js",
+  "files": [
+    "manifest.json",
+    "src",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "lucide-react": ">=1.0.0",
+    "@openflux/ui-kit": "^1.0.0"
+  },
+  "keywords": [
+    "openflux",
+    "openflux-extension",
+    "sdk-v1",
+    "feature",
+    "feat-rgb-sync"
+  ],
+  "scripts": {
+    "verify": "echo \"Run via OpenFlux host: node source/tools/verify-ext.mjs <this-repo>\"",
+    "pack": "echo \"Run via OpenFlux host: node source/tools/build-afext.mjs <this-repo>\""
+  }
+}

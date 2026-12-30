@@ -1,0 +1,31 @@
+{
+  "id": "feat-rgb-sync",
+  "type": "feature",
+  "name": "多品牌神光同步",
+  "version": "1.0.0",
+  "sdkApiVersion": 1,
+  "minHubVersion": "1.3.0",
+  "entry": "./src/index.js",
+  "requires": [
+    "cap:rgb.live-frame@1"
+  ],
+  "contributes": {
+    "slots": [
+      {
+        "slot": "global.tool",
+        "id": "rgb-sync-studio",
+        "label": "神光同步",
+        "icon": "Sparkles",
+        "order": 20
+      }
+    ]
+  },
+  "permissions": [
+    "storage",
+    "audioSpectrum",
+    "notify"
+  ],
+  "author": "OpenFlux Hub Community",
+  "license": "MIT",
+  "description": "OpenFlux SDK v1 cross-brand feature extension for 2D multi-layer RGB and audio sync via cap:rgb.live-frame@1."
+}
