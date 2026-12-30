@@ -1,0 +1,55 @@
+name: OpenFlux Extension CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-manifest-and-hygiene:
+    name: Validate SDK v1 Manifest & Hygiene (feat-rgb-sync)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check manifest.json and zero-emoji hygiene
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+            if (manifest.sdkApiVersion !== 1) throw new Error("sdkApiVersion must be 1");
+            if (!manifest.id || !manifest.entry) throw new Error("manifest.id and manifest.entry are required");
+            const entryPath = path.resolve(manifest.entry);
+            if (!fs.existsSync(entryPath)) throw new Error("Missing entry file: " + manifest.entry);
+            const allowed = new Set(["\u2194","\u2195","\u2192","\u2190","\u2191","\u2193","\u2713","\u2714","\u2717","\u2718","\u00D7","\u2122","\u00A9","\u00AE"]);
+            const re = /\p{Extended_Pictographic}/gu;
+            const walk = (d) => {
+              for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+                if (e.name === ".git" || e.name === "node_modules") continue;
+                const p = path.join(d, e.name);
+                if (e.isDirectory()) walk(p);
+                else if (/\.(js|jsx|mjs|json|md|yml|yaml)$/.test(e.name)) {
+                  const text = fs.readFileSync(p, "utf8");
+                  for (const m of text.matchAll(re)) {
+                    if (!allowed.has(m[0])) throw new Error("Forbidden Emoji in " + p);
+                  }
+                }
+              }
+            };
+            walk(".");
+            console.log("Manifest & hygiene check passed for", manifest.id + "@" + manifest.version);
+          '
